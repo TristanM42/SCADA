@@ -59,18 +59,28 @@ String
                 remove_line_break_cpt = 0;
                 remove_line_break_emit = false;
 Read and write file
-    dim offset;
-    dim filename;
-    offset = 0;
-    filename = "c:\claii\set.csv";
+    Dans des tags uniquement
+        dim offset;
+        dim filename;
+        offset = 0;
+        filename = "c:\claii\set.csv";
 
-    'Lit 4 valeurs et écrit la valeur dans 4 tags
-    offset = FileReadFields(filename, offset, "RecipeTag1", 4);
-    LogMessage("Read: " + RecipeTag1 + " | " + RecipeTag2 + " | " + RecipeTag3 + " | " + RecipeTag4);
+        'Lit 4 valeurs et écrit la valeur dans 4 tags
+        offset = FileReadFields(filename, offset, "RecipeTag1", 4);
+        LogMessage("Read: " + RecipeTag1 + " | " + RecipeTag2 + " | " + RecipeTag3 + " | " + RecipeTag4);
 
-    'Ecriture dans le fichier : retour à la ligne + tags séparés par des virgules
-    offset = FileWriteMessage (filename, offset, "", 1);
-    offset = FileWriteFields(filename, -1, "RecipeTag1", 4);
+        'Ecriture dans le fichier : retour à la ligne + tags séparés par des virgules
+        offset = FileWriteMessage (filename, offset, "", 1);
+        offset = FileWriteFields(filename, -1, "RecipeTag1", 4);
+    Lecture générique
+        dim sr as System.IO.StreamReader;
+        sr = System.IO.File.OpenText(filepath);
+        while sr.Peek() > -1
+            if line.Contains("X=") then
+                Me.X = StringToIntg(StringReplace(line,"X=","",0,1,0));
+            endif;
+        endwhile;
+        sr.Close();
 Write a tagname or more dynamically
     dim tagNamePtr as indirect;
     dim paramName as string;
