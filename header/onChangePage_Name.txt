@@ -1,0 +1,55 @@
+Expression :    InTouch:Page_Name
+Déclencheur :   Changement de valeur
+Bande morte :   0
+
+dim alarmGroup as string;
+
+if InTouch:Page_Name=="0000_home" then
+    alarmGroup = "$System";
+    AlarmClient1.AlarmQuery = "\\BEP-CG-WKS01:\InTouch!" + alarmGroup;
+elseif InTouch:Page_Name=="1000_liquor" then
+    alarmGroup = "Liquor";
+    AlarmClient1.AlarmQuery = "\\BEP-CG-WKS01:\InTouch!" + alarmGroup;
+elseif InTouch:Page_Name=="2000_oil" then
+    alarmGroup = "Oil";
+    AlarmClient1.AlarmQuery = "\\BEP-CG-WKS01:\InTouch!" + alarmGroup;
+elseif InTouch:Page_Name=="3000_emulsion" then
+    alarmGroup = "$System";
+    AlarmClient1.AlarmQuery = "\\BEP-CG-WKS01:\InTouch!" + alarmGroup;
+elseif InTouch:Page_Name=="3001_Glycol" then
+    alarmGroup = "Glycol";
+    AlarmClient1.AlarmQuery = "\\BEP-CG-WKS01:\InTouch!" + alarmGroup;
+elseif InTouch:Page_Name=="4000_thiocyanate" then
+    alarmGroup = "Thio";
+    AlarmClient1.AlarmQuery = "\\BEP-CG-WKS01:\InTouch!" + alarmGroup;
+elseif InTouch:Page_Name=="7102_GA1MEMU" then
+    alarmGroup = "GA1_MEMU";
+    AlarmClient1.AlarmQuery = "\\BEP-CG-WKS01:\InTouch!" + alarmGroup;
+elseif InTouch:Page_Name=="7103_GA1PLANT" then
+    alarmGroup = "GA1_Plant";
+    AlarmClient1.AlarmQuery = "\\BEP-CG-WKS01:\InTouch!" + alarmGroup;
+elseif InTouch:Page_Name=="7104_GA2MEMU" then
+    alarmGroup = "GA2_MEMU";
+    AlarmClient1.AlarmQuery = "\\BEP-CG-WKS01:\InTouch!" + alarmGroup;
+elseif InTouch:Page_Name=="10003_Equipments" then
+    alarmGroup = "$System";
+    AlarmClient1.AlarmQuery = "\\BEP-CG-WKS01:\InTouch!" + alarmGroup;
+elseif InTouch:Page_Name=="1002_offloading" then
+    alarmGroup = "Liquor_Offloading";
+    AlarmClient1.AlarmQuery = "\\BEP-CG-WKS01:\InTouch!" + alarmGroup;
+elseif InTouch:Page_Name=="1003_transfer" then
+    alarmGroup = "Liquor_Transfer";
+    AlarmClient1.AlarmQuery = "\\BEP-CG-WKS01:\InTouch!" + alarmGroup;
+elseif InTouch:Page_Name=="2002_offloading" then
+    alarmGroup = "Oil_Offloading";
+    AlarmClient1.AlarmQuery = "\\BEP-CG-WKS01:\InTouch!" + alarmGroup;
+elseif InTouch:Page_Name=="2003_transfer" then
+    alarmGroup = "Oil_Transfer";
+    AlarmClient1.AlarmQuery = "\\BEP-CG-WKS01:\InTouch!" + alarmGroup;
+elseif InTouch:Page_Name=="7000_memu" then
+    alarmGroup = "MEMU";
+    AlarmClient1.AlarmQuery = "\\BEP-CG-WKS01:\InTouch!" + alarmGroup;
+elseif InTouch:Page_Name=="9000_utilities" then
+    alarmGroup = "Utilities";
+    AlarmClient1.AlarmQuery = "\\BEP-CG-WKS01:\InTouch!" + alarmGroup;
+endif;
