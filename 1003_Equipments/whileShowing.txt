@@ -2,24 +2,30 @@ Every: 1000 ms
 
 LogMessage("DEBUG equipments : alarm severity check START");
 
-if update_alarm_client==true then
+if update_alarm_client==true then 'update_alarm_client==true then
+	LogMessage("DEBUG equipments : alarm severity check update_alarm_client = " + update_alarm_client);
+
     Dim row_count As Integer;
     Dim current_row As Integer;
     Dim current_severity As Integer;
     Dim highest_severity_found As Integer;
     
-	{ We could also filter unack or ack, but here we still want to know the color for ack }
-    'AlarmClient_Background.SelectFilters("Unack_Filter");
-    AlarmClient_Background.AlarmQuery = "\\BEP-CG-WKS01:\InTouch!Oil";
-    'AlarmClient_Background.Requery();
+    if update_alarm_client==true then
+		AlarmClient_Background.SelectFilters("Oil_Filter");
+	endif;
 	
-	{ Freeze layout updates for performance during loop }
-    AlarmClient_Background.FreezeDisplay(true);
+	{ We could also filter unack or ack, but here we still want to know the color for ack }
+    'AlarmClient_Background.AlarmQuery = "\\BEP-CG-WKS01:\InTouch!Oil";
+    'AlarmClient_Background.Requery();
     
     row_count = AlarmClient_Background.RowCount;
     current_row = 0;
-    
-    if row_count > 0 then 
+    LogMessage("DEBUG equipments : alarm severity check row_count = " + row_count);
+
+    if row_count > 0 then
+		{ Freeze layout updates for performance during loop }
+    	AlarmClient_Background.FreezeDisplay(true);
+
         { Initialize severity, then keep the highest priority (lowest number) }
         highest_severity_found = 1000;
 
@@ -47,9 +53,9 @@ if update_alarm_client==true then
         ENDIF;
         
         'AlarmClient_Background.UnselectAll();
-        AlarmClient_Background.FreezeDisplay(false);
+		AlarmClient_Background.FreezeDisplay(false);
     endif;
 endif;
 
-'update_alarm_client = false;
+update_alarm_client = false;
 LogMessage("DEBUG equipments : alarm severity check END");
