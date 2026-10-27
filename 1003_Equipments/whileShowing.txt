@@ -1,0 +1,55 @@
+Every: 1000 ms
+
+LogMessage("DEBUG equipments : alarm severity check START");
+
+if update_alarm_client==true then
+    Dim row_count As Integer;
+    Dim current_row As Integer;
+    Dim current_severity As Integer;
+    Dim highest_severity_found As Integer;
+    
+	{ We could also filter unack or ack, but here we still want to know the color for ack }
+    'AlarmClient_Background.SelectFilters("Unack_Filter");
+    AlarmClient_Background.AlarmQuery = "\\BEP-CG-WKS01:\InTouch!Oil";
+    'AlarmClient_Background.Requery();
+	
+	{ Freeze layout updates for performance during loop }
+    AlarmClient_Background.FreezeDisplay(true);
+    
+    row_count = AlarmClient_Background.RowCount;
+    current_row = 0;
+    
+    if row_count > 0 then 
+        { Initialize severity, then keep the highest priority (lowest number) }
+        highest_severity_found = 1000;
+
+        LogMessage("DEBUG equipments : alarm severity check loop START");
+        
+        WHILE current_row < row_count
+            'AlarmClient_Background.Select.Item(current_row);
+            
+            { Read the severity integer from the current row }
+            'current_severity = StringToString(AlarmClient_Background.GetSelectedRowCellValue("Severity"), 10);
+            'current_severity = StringToValue(AlarmClient_Background.GetSelectedRowCellValue("Severity"));
+            current_severity = AlarmClient_Background.GetItem(current_row, "Priority");
+            
+            IF current_severity < highest_severity_found AND current_severity > 0 THEN
+                highest_severity_found = current_severity;
+                LogMessage("DEBUG equipments : alarm severity found one");
+            ENDIF;
+            
+            current_row = current_row + 1;
+        ENDWHILE;
+        
+        IF highest_severity_found <> 1000 THEN
+            oil_severity = highest_severity_found;
+            LogMessage("DEBUG equipments : oil_severity = " + oil_severity);
+        ENDIF;
+        
+        'AlarmClient_Background.UnselectAll();
+        AlarmClient_Background.FreezeDisplay(false);
+    endif;
+endif;
+
+'update_alarm_client = false;
+LogMessage("DEBUG equipments : alarm severity check END");
