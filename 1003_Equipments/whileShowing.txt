@@ -1,0 +1,63 @@
+Every: 1000 ms
+
+LogMessage("DEBUG equipments : alarm severity check START");
+
+if update_alarm_client==true then
+	LogMessage("DEBUG equipments : alarm severity check update_alarm_client = " + update_alarm_client);
+
+    Dim row_count As Integer;
+    Dim current_row As Integer;
+    Dim current_group As String;
+    Dim current_severity As Integer;
+    Dim highest_severity_found_Oil As Integer;
+    Dim highest_severity_found_System As Integer;
+    
+    row_count = AlarmClient_Background.RowCount;
+    current_row = 0;
+    LogMessage("DEBUG equipments : alarm severity check row_count = " + row_count);
+
+    if row_count > 0 then
+		{ Freeze layout updates for performance during loop }
+        AlarmClient_Background.FreezeDisplay(true);
+
+        { Initialize severity, then keep the highest priority (lowest number) }
+        highest_severity_found_Oil = 1000;
+        highest_severity_found_system = 1000;
+        oil_severity = 0;
+
+        LogMessage("DEBUG equipments : alarm severity check loop START");
+        
+        WHILE current_row < row_count
+            { Read the severity integer from the current row }
+            current_severity = AlarmClient_Background.GetItem(current_row, "Priority");
+            current_group = AlarmClient_Background.GetItem(current_row, "Group");
+            
+            if current_group=="Oil" then
+                IF current_severity < highest_severity_found_Oil AND current_severity > 0 THEN
+                    highest_severity_found_Oil = current_severity;
+                    LogMessage("DEBUG equipments : alarm severity found one for Oil");
+                ENDIF;
+            elseif current_group=="$System" then
+                IF current_severity < highest_severity_found_system AND current_severity > 0 THEN
+                    highest_severity_found_system = current_severity;
+                    LogMessage("DEBUG equipments : alarm severity found one for System");
+                ENDIF;
+            endif;
+            
+            current_row = current_row + 1;
+        ENDWHILE;
+        
+        IF highest_severity_found_Oil <> 1000 THEN
+            oil_severity = highest_severity_found_Oil;
+            LogMessage("DEBUG equipments : oil_severity = " + oil_severity);
+        ENDIF;
+        IF highest_severity_found_system <> 1000 THEN
+            'system_severity = highest_severity_found_system;
+            LogMessage("DEBUG equipments : system_severity = " + highest_severity_found_system);
+        ENDIF;
+        
+		AlarmClient_Background.FreezeDisplay(false);
+    endif;
+endif;
+
+LogMessage("DEBUG equipments : alarm severity check END");
