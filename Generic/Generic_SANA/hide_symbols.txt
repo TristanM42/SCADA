@@ -1,0 +1,10 @@
+Expression :    hide_symbols_flag
+Déclencheur :   OnTrue
+Bande morte :   0
+
+hide_symbols_flag = false;
+Symbol_pompe_ANA.Visible = false;
+Symbol_pompe_ANA_PCM.Visible = false;
+Symbole_vanne_ANA_2V.Visible = false;
+Symbole_vanne_ANA_3V.Visible = false;
+LogMessage("DEBUG : hide_symbols OK");

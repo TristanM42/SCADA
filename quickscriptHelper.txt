@@ -81,14 +81,22 @@ Read and write file
             endif;
         endwhile;
         sr.Close();
-Write a tagname or more dynamically
-    dim tagNamePtr as indirect;
-    dim paramName as string;
-    paramName = "myTagName";
-    
-    tagFullName = "InTouch:" + paramName;    
-    tagNamePtr.BindTo(tagFullName);
-    tagNamePtr = Token;
+Write a tagname or more dynamically (InTouch tag or UDT)
+        dim tagNamePtr as indirect;
+        dim paramName as string;
+        paramName = "myTagName";
+        
+        tagFullName = "InTouch:" + paramName; ' or add Access name after InTouch: for an UDT  
+        tagNamePtr.BindTo(tagFullName);
+        tagNamePtr = Token;
+Read/Write an instance (Me.) attribute
+    dim ptrModel_EANA as Indirect;
+    ptrModel_EANA.BindTo(instance_name + ".model_name");
+    if IsGood(ptrModel_EANA) then
+        ' read or modify here
+    else
+        ' warning, the attribute must be unlocked
+    endif;
 Show symbol by script, and with arguments
     dim graphicInfo as aaGraphic.GraphicInfo;
     
@@ -99,6 +107,19 @@ Show symbol by script, and with arguments
     graphicInfo.CustomProperties = cpValues;
     
     ShowGraphic(graphicInfo);
+Late update (OnShow)
+    OnShow : onShow_cpt = 1;
+    late_update script
+        Expression :    onShow_cpt>0
+        Déclencheur :   WhileTrue   ;   Period : 500 ms
+        Bande morte :   0
+        
+        if onShow_cpt==2 then
+            onShow_cpt = 0;
+            ' late update here
+        else
+            onShow_cpt = onShow_cpt + 1;
+        endif
 Keep same center
     Align elem2 with elem1
         elem2.X + (elem1.With - elem2.Width)/2

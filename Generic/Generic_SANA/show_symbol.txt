@@ -1,0 +1,34 @@
+Expression :    show_symbol_cnt>0
+Déclencheur :   WhileTrue   ;   Period : 500 ms
+Bande morte :   0
+
+LogMessage("DEBUG Generic_SANA : show_symbol START");
+
+if show_symbol_cnt==2 then
+	show_symbol_cnt = 0;
+
+	dim ptrModel_SANA as Indirect;
+	ptrModel_SANA.BindTo(instance_name + ".model_name");
+
+	LogMessage("DEBUG Generic_SANA : trying SANA attempt 2");
+	if IsGood(ptrModel_SANA) then
+		LogMessage("DEBUG Generic_SANA : SANA ptrModel is good");
+		LogMessage("DEBUG Generic_SANA : SANA ptrModel = " + instance_name);
+		LogMessage("DEBUG Generic_SANA : SANA model_name = " + ptrModel_SANA);
+		if ptrModel_SANA == "Pompe_variateur" then
+			Symbol_pompe_ANA.OwningObject = instance_name;
+			Symbol_pompe_ANA.Visible = true;
+		elseif ptrModel_SANA == "Pompe_variateur.PCM" then
+			Symbol_pompe_ANA_PCM.OwningObject = instance_name;
+			Symbol_pompe_ANA_PCM.Visible = true;
+		elseif ptrModel_SANA == "Vanne_2V" then
+			Symbole_vanne_ANA_2V.OwningObject = instance_name;
+			Symbole_vanne_ANA_2V.Visible = true;
+		elseif ptrModel_SANA == "Vanne_3V" then
+			Symbole_vanne_ANA_3V.OwningObject = instance_name;
+			Symbole_vanne_ANA_3V.Visible = true;
+		endif;
+	endif;
+else
+	show_symbol_cnt = show_symbol_cnt + 1;
+endif;

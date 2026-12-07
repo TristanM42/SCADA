@@ -1,0 +1,9 @@
+Expression :    hide_symbols_flag
+Déclencheur :   OnTrue
+Bande morte :   0
+
+hide_symbols_flag = false;
+symbole_plat_temp.Visible = false;
+symbole_plat_poids.Visible = false;
+symbole_plat_debit.Visible = false;
+LogMessage("DEBUG Generic_EANA : hide_symbols OK");

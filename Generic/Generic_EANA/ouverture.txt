@@ -1,0 +1,3 @@
+hide_symbols_flag = true;
+show_symbol_cnt = 1;
+LogMessage("DEBUG Generic_EANA : OnShow OK ; code version = 1");
